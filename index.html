@@ -6,60 +6,88 @@
     <title>Safari History Test</title>
     <style>
         body {
-            font-family: Arial, sans-serif;
-            padding: 20px;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+            padding: 40px;
+            max-width: 800px;
+            margin: 0 auto;
             line-height: 1.6;
         }
-        .info {
+        .status {
             background: #f0f0f0;
-            padding: 15px;
-            border-radius: 5px;
+            padding: 20px;
+            border-radius: 8px;
             margin: 20px 0;
         }
+        .log {
+            background: #1a1a1a;
+            color: #00ff00;
+            padding: 15px;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            margin: 10px 0;
+        }
+        h1 {
+            color: #333;
+        }
         .content {
-            height: 2000px;
-            background: linear-gradient(to bottom, #fff, #e0e0e0);
+            margin-top: 50px;
+            height: 1000px;
         }
     </style>
 </head>
 <body>
-    <h1>Safari History Test Sayfası</h1>
+    <h1>🧪 Safari History Test</h1>
     
-    <div class="info">
-        <h3>✅ Otomatik işlemler:</h3>
-        <ul>
-            <li>Sayfa yüklendiğinde history'ye entry eklenir</li>
-            <li>1 saniye sonra otomatik scroll yapılır</li>
-            <li>Geri tuşuna basarak test edebilirsiniz</li>
-        </ul>
+    <div class="status">
+        <h2>Durum:</h2>
+        <div id="logs"></div>
     </div>
 
     <div class="content">
-        <p>Sayfa içeriği buraya gelir...</p>
+        <h2>Test İçeriği</h2>
+        <p>Bu alan scroll testi için eklendi.</p>
+        <p>Sayfa yüklendiğinde otomatik olarak:</p>
+        <ul>
+            <li>✅ History kaydı eklendi</li>
+            <li>✅ Otomatik scroll yapıldı</li>
+            <li>✅ Geri tuşu hazır</li>
+        </ul>
+        <p><strong>Test etmek için:</strong> Tarayıcının geri tuşuna basın veya kaydırma hareketi yapın.</p>
     </div>
 
     <script>
-        // Safari için tamamen otomatik - tek scroll + history
         (function() {
-            console.log('🚀 Otomatik history ekleme başladı...');
+            const logsDiv = document.getElementById('logs');
+            
+            function addLog(message) {
+                const logEl = document.createElement('div');
+                logEl.className = 'log';
+                logEl.textContent = message;
+                logsDiv.appendChild(logEl);
+                console.log(message);
+            }
+            
+            addLog('🚀 Otomatik history ekleme başladı...');
             
             // Sayfa yüklendiğinde direkt ekle
             window.history.pushState({id: 1}, '', 'https://retentiontab.com/test-category?entry=1');
-            console.log('✓ History eklendi!');
+            addLog('✓ History eklendi!');
             
             // Popstate listener
             window.addEventListener('popstate', function(e) {
+                addLog('⬅️ Geri tuşuna basıldı! Yönlendiriliyor...');
                 window.location.href = 'https://retentiontab.com/test-category';
             });
             
             // Tek scroll
-            console.log('📜 Otomatik scroll yapılıyor...');
+            addLog('📜 Otomatik scroll yapılıyor...');
             
             setTimeout(() => {
                 window.scrollBy({top: 300, behavior: 'smooth'});
-                console.log('📜 Scroll tamamlandı');
-                console.log('✅ İşlem tamamlandı!');
-                console.log('📝 Geri tuşuna basarak test edebilirsiniz.');
+                addLog('📜 Scroll tamamlandı');
+                addLog('✅ İşlem tamamlandı!');
+                addLog('📝 Geri tuşuna basarak test edebilirsiniz.');
             }, 1000);
             
         })();

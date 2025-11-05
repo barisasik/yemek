@@ -1,12 +1,68 @@
 <!DOCTYPE html>
 <html lang="tr">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Toplama Uygulaması</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Safari History Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        .info {
+            background: #f0f0f0;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 20px 0;
+        }
+        .content {
+            height: 2000px;
+            background: linear-gradient(to bottom, #fff, #e0e0e0);
+        }
+    </style>
+</head>
+<body>
+    <h1>Safari History Test Sayfası</h1>
+    
+    <div class="info">
+        <h3>✅ Otomatik işlemler:</h3>
+        <ul>
+            <li>Sayfa yüklendiğinde history'ye entry eklenir</li>
+            <li>1 saniye sonra otomatik scroll yapılır</li>
+            <li>Geri tuşuna basarak test edebilirsiniz</li>
+        </ul>
+    </div>
+
+    <div class="content">
+        <p>Sayfa içeriği buraya gelir...</p>
+    </div>
+
+    <script>
+        // Safari için tamamen otomatik - tek scroll + history
+        (function() {
+            console.log('🚀 Otomatik history ekleme başladı...');
+            
+            // Sayfa yüklendiğinde direkt ekle
+            window.history.pushState({id: 1}, '', 'https://retentiontab.com/test-category?entry=1');
+            console.log('✓ History eklendi!');
+            
+            // Popstate listener
+            window.addEventListener('popstate', function(e) {
+                window.location.href = 'https://retentiontab.com/test-category';
+            });
+            
+            // Tek scroll
+            console.log('📜 Otomatik scroll yapılıyor...');
+            
+            setTimeout(() => {
+                window.scrollBy({top: 300, behavior: 'smooth'});
+                console.log('📜 Scroll tamamlandı');
+                console.log('✅ İşlem tamamlandı!');
+                console.log('📝 Geri tuşuna basarak test edebilirsiniz.');
+            }, 1000);
+            
+        })();
+    </script>
+</body>
 </html>
